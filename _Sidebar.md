@@ -12,4 +12,3 @@
     * [Intercepting Verification](InterceptingSignatureVerification.md)
   * [Signature Enrichment](SignatureEnrichment.md)
   * [Exception Model](ExceptionModel.md)
-  * [Q&A](QeA.md)
