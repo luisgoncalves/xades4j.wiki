@@ -1,1 +1,3 @@
-Welcome to the xades4j wiki!
+# xades4j
+
+Use the sidebar to navigate on the wiki pages.
