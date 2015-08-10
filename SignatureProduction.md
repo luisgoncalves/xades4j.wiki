@@ -1,4 +1,4 @@
-# Signature Production #
+# Signature Production Overview#
 
 _XAdES4j_ supports producing signatures in any of the four main XAdES forms (XAdES-BES, XAdES-EPES, XAdES-T and XAdES-C).
 
@@ -8,7 +8,7 @@ Generating a XAdES signature with _XAdES4j_ consists of two tasks. The first is 
 
 ## Creating a _Signer_ ##
 
-Signers are created through `XadesSigningProfile`s which are a means to configure the service providers that should be used by the signer. The only mandatory provider is the keying provider, i.e. the one that is used by the signer to obtain the signing key/certificate.
+Signers are created through `XadesSigningProfile`s which are a means to configure the service providers that should be used by the signer. The only mandatory provider is the [keying provider](DefiningKeyingData), i.e. the one that is used by the signer to obtain the signing key/certificate.
 
 ```
 KeyingDataProvider kp = new FileSystemKeyStoreKeyingDataProvider(...);
@@ -20,22 +20,32 @@ Since each XAdES form demands specific information (policy document, validation 
 
 ## Defining the Signed Resources ##
 
-The possible types of signed data objects are `DataObjectReference`, `EnvelopedXmlObject` and `AnonymousDataObjectReference`. The first is used for same-document or external URI references, while the second is used for content that will be added to an `Object` element. The last type is used for references without the `URI` attribute (at most one reference per signature). These classes enable the specification of the data object's qualifying properties. Qualifying properties that apply to all the signed data objects can also be defined using the `SignedDataObjects` container.
+The following types are available to represent signed data objects:
 
-```
-DataObjectDesc obj = new DataObjectReference("http://...").withDataObjectTimeStamp();
-SignedDataObjects dataObjs = new SignedDataObjects(obj).withCommitmentType(AllDataObjsCommitmentTypeProperty.proofOfOrigin());
-```
+ - `DataObjectReference` for same-document or external URI references.
+ - `EnvelopedXmlObject` for content that will be added to an `Object` element within the siganture.
+ - `AnonymousDataObjectReference` for references without the `URI` attribute (at most one reference per signature).
 
-All`DataObjectReference`, `EnvelopedXmlObject` and `AnonymousDataObjectReference` represent _signed content_. This means that a `Reference` is **always added to the signature**. When using an instance of  `DataObjectReference` the URI of the resulting `Reference` element is the one specified in that instance. When using `EnvelopedXmlObject` the library creates not only an `Object` element with the specified XML content but also a `Reference` that covers that element. Finally, when using an instance of  `AnonymousDataObjectReference` the URI attribute of the resulting `Reference` element is ommited.
+Each of these classes represents _signed content_ and results in a `Reference` element being added to the signature.
 
-All the signed data objects can be subject to transforms. The library supports some of the most common transforms and a generic transform with parameters.
+More info on [different types of signed data objects](DefiningSignedResources).
+
+Signed data objects can be subject to transforms. The library supports some of the most common transforms and a generic transform with parameters.
 
 ```
 DataObjectDesc obj = new DataObjectReference("#someId")
    .withTransform(new XPath2FilterTransform(XPathFilter.subtract("/excludedElem")))
    .withTransform(new GenericDataObjectTransform("http://transform.uri"));
 ```
+
+The data object classes also provide the API to define the data object's qualifying properties. Qualifying properties that apply to all the signed data objects are defined using the `SignedDataObjects` container.
+
+```
+DataObjectDesc obj = new DataObjectReference("http://...").withDataObjectTimeStamp();
+SignedDataObjects dataObjs = new SignedDataObjects(obj).withCommitmentType(AllDataObjsCommitmentTypeProperty.proofOfOrigin());
+```
+
+More info on [defining qualifying properties](DefiningQualifyingProperties).
 
 ## Generating the Signature ##
 
@@ -45,3 +55,4 @@ After configuring the signer and defining the signed data objects, applying the 
 Element sigParentNode = ...; // The DOM node to which the signature will be appended (Element or Document)
 signer.sign(dataObjs, sigParentNode);
 ```
+
