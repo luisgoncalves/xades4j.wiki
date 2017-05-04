@@ -7,29 +7,16 @@ public interface TimeStampTokenProvider
 }
 ```
 
-As with other providers, a `TimeStampTokenProvider` is configured in the signing profile. Nevertheless, the library includes a default implementation which obtains tokens from a TSA using HTTP. You can change the TSA URL by subclassing the provider.
-
-```
-class MyTimeStampTokenProvider extends DefaultTimeStampTokenProvider
-{
-   @Inject
-   public MyTimeStampTokenProvider(MessageDigestEngineProvider messageDigestProvider)
-   {
-      super(messageDigestProvider);
-   }
-
-   @Override
-   protected String getTSAUrl()
-   {
-      return "http://tsa.starfieldtech.com/";
-   }
-}
-```
-
-The library also includes `AuthenticatedTimeStampTokenProvider`, which obtains tokens from a TSA using HTTP with basic authentication. To use this provider one configures the provider itself as well as the authentication data for the TSA:
+As with other providers, a `TimeStampTokenProvider` is configured in the signing profile.
 
 ```
 XadesSigningProfile p = new XadesBesSigningProfile(...)
-  .withTimeStampTokenProvider(AuthenticatedTimeStampTokenProvider.class)
-  .withBinding(TSAHttpAuthenticationData.class, new TSAHttpAuthenticationData("url", "user", "password"));
+  .withTimeStampTokenProvider(MyTimeStampTokenProvider.class);
+```
+
+The library includes a default implementation which obtains tokens from a TSA using HTTP and supports Basic authentication (`HttpTimeStampTokenProvider`). You can change the TSA URL and (optionally) the username and password for Basic authentication by configuring a `TSAHttpData` on the signing profile.
+
+```
+XadesSigningProfile p = new XadesBesSigningProfile(...)
+  .withBinding(TSAHttpData.class, new TSAHttpData("url", "user", "password"));
 ```
