@@ -1,17 +1,19 @@
 # `KeyInfo` content #
 
-The library includes a provider named `BasicSignatureOptionsProvider` which can be used to control some basic signature options, including ones related to the `KeyInfo` element. It also allows to decide whether the signing certificate itself should be signed.
+The `BasicSignatureOptions` class can be used to control some options related to the `KeyInfo` element, such whether it should include the issuer/serial or the signing certificate. It also allows to decide whether the `KeyInfo` itself should be signed.
 
 ```
-public interface BasicSignatureOptionsProvider
+public final class BasicSignatureOptions
 {
-  boolean includeSigningCertificate();
-  boolean includePublicKey();
-  boolean signSigningCertificate();
+    public BasicSignatureOptions includeSigningCertificate(SigningCertificateMode includeSigningCertificateMode) // ...
+    public BasicSignatureOptions includeSubjectName(boolean includeSubjectName) // ...
+    public BasicSignatureOptions includeIssuerSerial(boolean includeIssuerSerial) // ...
+    public BasicSignatureOptions includePublicKey(boolean includePublicKey) // ...
+    public BasicSignatureOptions signKeyInfo(boolean signKeyInfo) // ...
 }
 ```
 
-As with the other providers, `BasicSignatureOptionsProvider` can be configured on the signing profiles.
+`BasicSignatureOptions` can be configured on the [signing profiles](TODO).
 
 # Signature position on the DOM tree #
 
