@@ -13,7 +13,9 @@ public final class BasicSignatureOptions
 }
 ```
 
-`BasicSignatureOptions` can be configured on the [signing profiles](TODO).
+`BasicSignatureOptions` can be configured on the [signing profiles](http://luisgoncalves.github.io/xades4j/javadocs/1.5.0/reference/xades4j/production/XadesSigningProfile.html#withBasicSignatureOptions(xades4j.production.BasicSignatureOptions)).
+
+Note: prior do v1.5.0 these settings were available via `BasicSignatureOptionsProvider`, which is now deprecated.
 
 # Signature position on the DOM tree #
 
