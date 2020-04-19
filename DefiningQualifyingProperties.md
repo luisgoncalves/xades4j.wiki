@@ -37,4 +37,15 @@ XadesSigningProfile profile = new XadesBesSigningProfile(...).withSignaturePrope
 });
 ```
 
-The default `SignaturePropertiesProvider` only includes the `SigningTime` property
+The default `SignaturePropertiesProvider` only includes the `SigningTime` property.
+
+## `SigningTime`
+
+Formats such as `yyyy-MM-dd'T'HH:mm:ss'Z'` or `yyyy-MM-dd'T'HH:mm:ss.fff'Z'` can be achieved by crafting the `Calendar` instance provided to the `SigningTimeProperty`, since **time-zone information is preserved** by JAXB's built-in date conversion. The following code results in "2020-05-01T22:30:00Z":
+
+  ```
+  Calendar c = Calendar.getInstance(TimeZone.getTimeZone("GMT"));
+  c.clear();
+  c.set(2020, 4, 1, 22, 30);
+  signedPropsCol.setSigningTime(new SigningTimeProperty(c));
+  ```
