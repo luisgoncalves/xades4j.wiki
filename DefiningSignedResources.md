@@ -47,6 +47,16 @@ AnonymousDataObjectReference obj = new AnonymousDataObjectReference(objStream);
 
 Note that `DataObjectReference` also supports file URIs and relative URIs, which may avoid some usages of `AnonymousDataObjectReference`.
 
+## `EnvelopedManifest` ##
+
+`EnvelopedManifest` is used to add a `Manifest` that is added to an `Object` element within the signature. The library creates a corresponding `Reference` that covers that element.
+
+```
+EnvelopedManifest obj = new EnvelopedManifest().withSignedDataObject(...);
+```
+
+`EnvelopedManifest` can contain any other signed data objects.
+
 # Custom `ResourceResolvers` #
 
 Apache Santuario supports different ways of resolving data object references by using `ResourceResolver`s. It is also extensible, allowing the configuration of both global and per-signature resolvers. When producing a signature custom resolvers can be added through the `SignedDataObjects` class:

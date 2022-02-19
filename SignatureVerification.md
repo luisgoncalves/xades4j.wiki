@@ -13,7 +13,11 @@ _XAdES4j_ includes a PKIX certificate validator that relies on the JCA PKIX clas
 ```
 FileSystemDirectoryCertStore certStore = new FileSystemDirectoryCertStore("path/to/dir");
 KeyStore trustAnchors = ...;
-CertificateValidationProvider certValidator = new PKIXCertificateValidationProvider(trustAnchors, false, certStore.getStore());
+CertificateValidationProvider certValidator = PKIXCertificateValidationProvider
+    .builder(trustAnchors)
+    .checkRevocation(false)
+    .intermediateCertStores(certStore.getStore())
+    .build();
 
 XadesVerificationProfile p = new XadesVerificationProfile(certValidator);
 XadesVerifier v = p.newVerifier();
@@ -36,6 +40,7 @@ System.out.println(r.getQualifyingProperties().all().size());
 ```
 
 ### Accessing Qualifying Properties ###
+
 `XAdESVerificationResult` provides access to information about a verified signature, such as algorithms, signed data objects, and qualifying properties. To easily access the high-level property data for a specific type of property, the `getPropertiesFilter` method can be used:
 ```
 XAdESVerificationResult result = ...

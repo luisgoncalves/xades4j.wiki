@@ -17,8 +17,8 @@ During signature production the `getSigningCertificateChain` method is the first
 A common way to provide keying data is using key stores, namely those stored in the file system. To that end, _XAdES4j_ includes the `FileSystemKeyStoreKeyingDataProvider` class. It uses three helper interfaces:
 
   * `KeyStorePasswordProvider` - provides the password to access the key store.
-  * `SigningCertSelector`  - selects the signing certificate among the certificates associated to private key entries in the key store, hence selecting the signing key.
   * `KeyEntryPasswordProvider` - provides the password to access a specific key store entry (private key entry).
+  * `SigningCertificateSelector`  - selects the signing certificate among the certificates associated to private key entries in the key store, hence selecting the signing key.
 
 The different types of file system key stores supported in the Java platform (JKS, PKCS#12, ...) can be used when creating a file system keying data provider.
 
@@ -26,15 +26,14 @@ The different types of file system key stores supported in the Java platform (JK
 
 public class DirectPasswordProvider implements KeyStorePasswordProvider, KeyEntryPasswordProvider {...}
 
-public class FirstCertificateSelector implements SigningCertSelector {...}
+public class FirstCertificateSelector implements SigningCertificateSelector {...}
 
-KeyingDataProvider kp = new FileSystemKeyStoreKeyingDataProvider(
-                "pkcs12",
-                "my/LG.pfx",
-                new FirstCertificateSelector(),
-                new DirectPasswordProvider("storepwd"),
-                new DirectPasswordProvider("keypwd"),
-                true);
+KeyingDataProvider kp = FileSystemKeyStoreKeyingDataProvider
+    .builder("pkcs12", "my/LG.pfx", SigningCertificateSelector.single())
+    .storePassword(new DirectPasswordProvider("storepwd"))
+    .entryPassword(new DirectPasswordProvider("keypwd"))
+    .fullChain(true)
+    .build();
 ```
 
 ## Using PKCS#11 Key Stores ##
@@ -42,9 +41,7 @@ KeyingDataProvider kp = new FileSystemKeyStoreKeyingDataProvider(
 Another common way to provide keying data is using PKCS#11 key stores, such as smart-cards. To that end, _XAdES4j_ includes the `PKCS11KeyStoreKeyingDataProvider` class, which uses the Java's PKCS11 provider that in turn is a wrapper to a native provider. The PKCS#11 keying data provider uses the same helper interfaces that are used by the file system keying provider. However, the key store and key entry protections are often handled by the native lib, which means they can be omitted. The provider is configured with the path to the native library and a name.
 
 ```
-KeyingDataProvider kp = new PKCS11KeyStoreKeyingDataProvider(
-               "path/to/native/lib",
-               "name",
-               new FirstCertificateSelector(),
-               null, null, false);
+KeyingDataProvider kp = PKCS11KeyStoreKeyingDataProvider
+    .builder("path/to/native/lib", SigningCertificateSelector.single())
+    .build();
 ```

@@ -12,3 +12,4 @@
     * [Intercepting Verification](InterceptingSignatureVerification)
   * [Signature Enrichment](SignatureEnrichment)
   * [Exception Model](ExceptionModel)
+  * [Migration Guide](Migrating)

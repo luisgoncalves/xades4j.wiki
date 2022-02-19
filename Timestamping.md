@@ -14,9 +14,9 @@ XadesSigningProfile p = new XadesBesSigningProfile(...)
   .withTimeStampTokenProvider(MyTimeStampTokenProvider.class);
 ```
 
-The library includes a default implementation which obtains tokens from a TSA using HTTP and supports Basic authentication (`HttpTimeStampTokenProvider`). You can change the TSA URL and (optionally) the username and password for Basic authentication by configuring a `TSAHttpData` on the signing profile.
+The library includes a default implementation which obtains tokens from a TSA using HTTP and supports Basic authentication. The TSA to use must be configured by registering a `HttpTsaConfiguration` instance on teh signing profile.
 
 ```
 XadesSigningProfile p = new XadesBesSigningProfile(...)
-  .withBinding(TSAHttpData.class, new TSAHttpData("url", "user", "password"));
+  .with(new HttpTsaConfiguration("url", "user", "password"));
 ```
