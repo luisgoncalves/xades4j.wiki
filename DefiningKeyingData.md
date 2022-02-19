@@ -26,8 +26,6 @@ The different types of file system key stores supported in the Java platform (JK
 
 public class DirectPasswordProvider implements KeyStorePasswordProvider, KeyEntryPasswordProvider {...}
 
-public class FirstCertificateSelector implements SigningCertificateSelector {...}
-
 KeyingDataProvider kp = FileSystemKeyStoreKeyingDataProvider
     .builder("pkcs12", "my/LG.pfx", SigningCertificateSelector.single())
     .storePassword(new DirectPasswordProvider("storepwd"))
